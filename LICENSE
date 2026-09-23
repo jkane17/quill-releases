@@ -1,0 +1,211 @@
+QUILL BETA LICENCE
+
+Version 1.0, 24 September 2026
+
+Copyright (c) 2026 Jonathan Kane. All rights reserved.
+
+This licence covers the Quill program as published in binary (executable) form
+at https://github.com/jkane17/quill-releases, together with the documentation and example
+configuration distributed with it (together, "the Software"). It does not cover
+Quill's source code, which is not published and is not licensed to you.
+
+"We", "us" and "our" mean Jonathan Kane. "You" means the person installing or
+using the Software and, where you do so on behalf of an organisation, that
+organisation too.
+
+
+1. ACCEPTANCE
+
+By downloading, installing or using the Software you agree to this licence. If
+you do not agree, do not download, install or use it.
+
+This licence is published at the official download location so that you can read
+it before you download anything, and a copy is included with the Software. If
+you have already downloaded the Software and do not agree with this licence,
+delete every copy of it. You owe us nothing, and this licence then binds you to
+nothing.
+
+If you accept this licence on behalf of an organisation, you confirm that you
+have authority to bind it.
+
+
+2. WHAT YOU MAY DO
+
+Subject to the rest of this licence, we grant you a free, non-exclusive,
+non-transferable, worldwide licence to install and use any number of copies of
+the Software on computers you own or control, for any lawful purpose, including
+in the course of your work for an employer or client.
+
+This licence is revocable only as set out in section 5.
+
+
+3. WHAT YOU MAY NOT DO
+
+You may not:
+
+(a) copy, distribute, publish, mirror, sell, rent, lend, sublicense or
+    otherwise make the Software available to anyone else, including by bundling
+    it with other software or hosting it for download. You may tell others
+    where to obtain it from the official download location;
+
+(b) modify, adapt or translate the Software, or create derivative works from
+    it;
+
+(c) reverse engineer, decompile or disassemble the Software, or attempt to
+    derive its source code, except to the extent that applicable law expressly
+    permits this despite this restriction;
+
+(d) remove or alter any copyright, licence or other notice in the Software; or
+
+(e) use the Software in breach of any law, or of the terms under which you are
+    licensed to use any other software or service it connects to.
+
+Copies made in the ordinary course of installing, running and backing up the
+Software on computers you own or control are not a breach of (a).
+
+Despite (a), an organisation may keep copies of the Software in an internal
+software repository, mirror or deployment system, including within a package or
+container image of its own, and install it from there, for use by its own
+employees and contractors under this licence. The Software itself must be
+unmodified, this licence and the THIRD-PARTY-LICENSES file must be kept with
+it, and those copies must not be available to anyone outside the organisation.
+
+
+4. BETA SOFTWARE
+
+The Software is pre-release. It is incomplete, may contain defects, and may
+behave differently from its documentation. In particular, it reads and writes
+files and connects to q processes on your instructions, and a defect could
+cause data to be lost or altered, or a q process to receive something you did
+not intend.
+
+Keep backups of anything you open with it, and do not use it where a failure
+could cause harm or loss that you could not recover from.
+
+We may change, suspend or withdraw the Software, or any feature of it, at any
+time. We have no obligation to provide updates, fixes or support.
+
+
+5. TERM AND ENDING THIS LICENCE
+
+This licence lasts until it ends under this section.
+
+(a) It ends automatically, without notice, if you breach it.
+
+(b) We may end the beta by publishing a notice at the official download
+    location. This licence then ends 60 days after the notice is published.
+
+(c) You may end it at any time by deleting every copy of the Software you
+    hold.
+
+When this licence ends you must stop using the Software and delete every copy
+of it you hold. Sections 6 to 13 continue to apply after it ends.
+
+A later version of the Software may be published under different terms. Those
+terms apply to that version; this licence continues to apply to the versions
+published under it.
+
+
+6. FEEDBACK
+
+If you send us suggestions, bug reports or other feedback about the Software,
+you grant us a perpetual, irrevocable, worldwide, royalty-free right to use it
+for any purpose, without any obligation to you. You are not required to send
+any.
+
+Do not send us anything you are not entitled to share, such as your employer's
+confidential source code or data.
+
+
+7. YOUR DATA
+
+The Software does not send any information to us. It contains no telemetry,
+analytics or automatic update check.
+
+It keeps its configuration, settings, saved connections, session and log files
+on your computer, and it connects over the network only to the q processes you
+direct it to. Passwords for those connections are never written to disk by the
+Software.
+
+We receive only what you choose to send us, for example in a bug report.
+
+
+8. THIRD-PARTY COMPONENTS
+
+The Software includes open-source components written by others. Each is
+licensed under its own terms, which are reproduced in the file
+THIRD-PARTY-LICENSES distributed with the Software. Nothing in this licence
+restricts any right you have under those terms.
+
+
+9. q, kdb+ AND KX
+
+q and kdb+ are trademarks of KX Systems, Inc. ("KX"). The Software is an
+independent product. It is not made, endorsed, sponsored or supported by KX, and
+we are not affiliated with KX.
+
+The Software does not include q or kdb+. To run q you need your own copy of it,
+used under your own licence from KX.
+
+"Quill" is used by us as the name of the Software. This licence does not grant
+you any right to use that name, or any logo, other than to refer to the
+Software.
+
+
+10. NO WARRANTY
+
+TO THE FULLEST EXTENT PERMITTED BY LAW, THE SOFTWARE IS PROVIDED "AS IS" AND "AS
+AVAILABLE", WITHOUT WARRANTY OF ANY KIND, WHETHER EXPRESS, IMPLIED OR STATUTORY,
+INCLUDING ANY WARRANTY OF MERCHANTABILITY, SATISFACTORY QUALITY, FITNESS FOR A
+PARTICULAR PURPOSE, ACCURACY, NON-INFRINGEMENT, OR THAT IT WILL BE ERROR-FREE OR
+UNINTERRUPTED.
+
+You are responsible for deciding whether the Software is suitable for your use,
+and for the results of using it.
+
+
+11. LIMITATION OF LIABILITY
+
+TO THE FULLEST EXTENT PERMITTED BY LAW:
+
+(a) WE ARE NOT LIABLE FOR ANY LOSS OF DATA, LOSS OF PROFITS, REVENUE OR
+    BUSINESS, BUSINESS INTERRUPTION, OR ANY INDIRECT, INCIDENTAL, SPECIAL OR
+    CONSEQUENTIAL LOSS, ARISING OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+    THIS LICENCE, HOWEVER CAUSED, EVEN IF WE WERE TOLD IT WAS POSSIBLE; AND
+
+(b) OUR TOTAL LIABILITY ARISING OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+    THIS LICENCE, WHETHER IN CONTRACT, TORT (INCLUDING NEGLIGENCE) OR
+    OTHERWISE, IS LIMITED TO £50.
+
+Nothing in this licence limits or excludes any liability that cannot be limited
+or excluded by law, including liability for death or personal injury caused by
+negligence, or for fraud. If you are a consumer, nothing in this licence affects
+the rights you have by law that cannot be excluded.
+
+
+12. GENERAL
+
+(a) If any part of this licence is found unenforceable, the rest continues to
+    apply, and that part is to be read as applying to the fullest extent it
+    can.
+
+(b) If we do not enforce any part of this licence straight away, that does not
+    stop us enforcing it later.
+
+(c) You may not transfer your rights under this licence. We may transfer ours.
+
+(d) This licence is the whole agreement between you and us about the
+    Software, and replaces anything else said or written about it.
+
+
+13. GOVERNING LAW
+
+This licence, and any dispute arising out of or in connection with it, is
+governed by the law of Northern Ireland, and the courts of Northern Ireland have
+exclusive jurisdiction, except that if you are a consumer you may also bring
+proceedings in the courts of the country where you live.
+
+
+14. CONTACT
+
+quilldevelop@gmail.com
