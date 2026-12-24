@@ -74,76 +74,97 @@ palette, which finds any command by name. Quill's own guides are built in, so
 the details of each feature are a few keys away (see
 [Built-in Documentation](#built-in-documentation)).
 
+* **[Edit](#editing)** q with highlighting, formatting, find and replace, and a
+  search of every file.
+* **Run** it in a [REPL tab](#q-repls), or on a
+  [q process you connect to](#connecting-to-a-q-process).
+* **See** the results as text, as a [grid](#table-viewer) that copes with
+  millions of rows, or as a [graph](#graph-plotting).
+* **[Watch](#q-processes)** your q processes, and start, restart or stop them.
+* **[Look up](#built-in-documentation)** any q keyword, with no network.
+
+`quill` starts in the current directory, `quill DIR` in another, and
+`quill FILE` opens a file.
+
 ### Syntax Highlighting for q
 
-![Syntax Highlighting](./images/syntax.png "Syntax Highlighting")
+![A q file with a documented lambda and a table of trades, its doc tags, keywords, parameters, dates, symbols and strings in different colours](./images/syntax.png "Syntax Highlighting")
 
 q code is highlighted in any file ending in `.q`, in a REPL, in the output of a
-query, and in the documentation. Keywords, built-ins, numbers, temporal values,
-symbols, strings, comments and a lambda's parameters each get a colour of their
-own, and an error, such as a string never closed, shows in red. Six themes are
-built in (Dark, Light, Dracula and three Ayu variants) and can be changed while
-Quill runs, from the settings (`F1`). The screenshot shows Dracula.
+query, and in the documentation. Keywords, built-ins, numbers, dates and times,
+symbols, strings, comments and a lambda's parameters are all picked out, and a
+malformed value, such as `1.2.3`, shows in the theme's error colour. Six themes
+are built in (Dark, Light, Dracula and three Ayu variants) and can be changed
+while Quill runs, from the settings (`F1`). The screenshot shows Dracula.
 
 ### Editing
 
 Files open in tabs (`Ctrl+O` opens one from the file explorer, `Ctrl+N` starts a
 new one), and Quill reopens the tabs a directory had open the next time it is
 started there. Undo and redo, the system clipboard, moving, duplicating and
-deleting lines, toggling comments, line numbers and a ruler are all a key away.
-A file that something else has changed since Quill read it is never silently
-saved over.
+deleting lines, toggling comments, going to a line (`Ctrl+J`) and line numbers
+are all a key away, and rulers can be set in the settings. In a q file, the
+bracket beside the cursor and the one it pairs with are highlighted. A file that
+something else has changed since Quill read it is never silently saved over.
 
 ### Finding and Replacing
 
-![Find & Replace](./images/find_replace.png "Find & Replace")
+![The find and replace boxes under a q file, with the first of three matches highlighted](./images/find_replace.png "Find & Replace")
 
 `Ctrl+F` finds in the open file and `Ctrl+R` replaces, with options for matching
-case and for regular expressions. `Alt+Shift+F` searches every file under the
-directory Quill was started in, narrowed by file patterns if you like, and opens
-a result where it was found.
+case and for regular expressions, whose groups the replacement can use (`$1`).
+`Alt+Shift+F` searches every file under the directory Quill was started in,
+narrowed by file patterns if you like, and opens a result where it was found.
 
-### Start a q REPL
+### q REPLs
 
-![Start Q REPL](./images/start_repl.png "Start Q REPL")
+![A REPL tab where a script has been loaded and two queries run, each with its table below it](./images/start_repl.png "Start Q REPL")
 
 `Alt+N` opens a REPL tab running q of its own; `Alt+O` asks for q's command-line
 arguments first (a script to load, a port, a timer and so on) and a name for the
 tab. Type an expression and press `Enter`: q's answer appears above, highlighted,
-and formatted to the width of the tab rather than q's usual 80 columns. `Up` and
-`Down` step through what you typed before, `Ctrl+C` interrupts a long-running
-expression, and `F5` restarts q with the same arguments. A REPL's whole
-transcript can be saved to a file.
+and formatted to the width of the tab rather than q's usual 80 columns. A longer
+line wraps, and still copies as one. `Up` and `Down` step through what you typed
+before, `Ctrl+C` interrupts a long-running expression, and `F5` restarts q with
+the same arguments. A REPL's whole transcript can be saved to a file.
 
-### Connect to a q Process
+A REPL runs the `q` on your `PATH`, or the one named in the settings.
 
-![Connect To Q](./images/connect_to_q.png "Connect To Q")
+### Connecting to a q Process
+
+![The connect form, with fields for host, port, user, password and name](./images/connect_to_q.png "Connect To Q")
 
 `Ctrl+G` connects to a q process that is already running, on this machine or
 another, with a user and password if it needs them. `Alt+Shift+G` connects again
 to the last process you used from the same directory, even in an earlier
 session, and `Alt+Q` disconnects.
 
-### Save Connections
+There is one connection at a time, and a query running on it cannot be
+interrupted. **Quill does not support TLS, so passwords are sent unencrypted:**
+across a network you do not trust, use a tunnel such as `ssh -L`.
 
-![Saved Connections](./images/saved_connections.png "Saved Connections")
+### Saved Connections
+
+![The list of saved connections: a tickerplant, an RDB and an HDB, each with its host and port](./images/saved_connections.png "Saved Connections")
 
 Give a connection a name and it is saved. `Alt+G` lists the saved connections, to
-connect to, add, edit or delete. **Passwords are never saved:** you are asked for
-one the first time you connect in a session, and Quill forgets it when you quit.
+connect to, add, edit or delete. **Passwords are never saved:** you are asked
+for one the first time in a session that you connect to a process with a user,
+and Quill forgets it when you quit.
 
-### Query a q Process
+### Running Code on a q Process
 
-![Query Q Process](./images/query_process.png "Query Q Process")
+![A q file above the output panel, which shows the results of four queries, the last of them a table](./images/query_process.png "Query Q Process")
 
 With a connection open, `Alt+R` runs the selection, or the line the cursor is on,
-on that process. The result, or q's error, appears in the output panel under the
-file, which keeps every result from the session, and the status bar says how long
-the query took.
+on that process. The result, or q's error, appears in the output panel, which
+keeps every result from the session, and the status bar says how long the query
+took. The panel sits under the file, or to its left or right if you choose so in
+the settings, and can be dragged to size.
 
 ### Table Viewer
 
-![Table Viewer](./images/table_viewer.png "Table Viewer")
+![A table of 1,000 rows and 4 columns in the table viewer, with its first row highlighted](./images/table_viewer.png "Table Viewer")
 
 `Alt+T` runs a query and shows the table it returns as a grid in a tab of its
 own, with the column names kept along the top. A big table is fetched a piece at a
@@ -153,7 +174,7 @@ the table's `meta`, and Save As writes the **whole** table as CSV.
 
 ### Graph Plotting
 
-![Graph Plotting](./images/graph_plotting.png "Graph Plotting")
+![A graph of sine, cosine and tangent against x, with a title and a legend](./images/graph_plotting.png "Graph Plotting")
 
 `g` in the table viewer draws a graph of the table. Choose the column along the
 bottom and one or more to draw up the side, each as a line, an area, bars or a
@@ -161,19 +182,23 @@ scatter, with its own marker and colour. Titles, axis labels and bounds, and the
 legend's place can be set too, or left to defaults. Numbers, dates and times all
 work as axes. Save As writes the graph as a PNG.
 
-### The Q Processes Tab
+### Q Processes
+
+![The Q Processes tab: six q processes, five in the groups equities and uat/rates, with five open and one failed](./images/q_processes.png "Q Processes")
 
 `Alt+P` opens a list of the q processes you want to keep an eye on. Each is
 watched over a connection of its own, showing its process id, who it runs as and
 when it last answered, and is retried if it drops; `i` shows when it started and
-its memory use. From the list
-you can start a new q process (it keeps running after Quill exits), add one
-that is already running, connect to one, and exit, restart or kill one. The
-list is kept between sessions.
+its memory use. From the list you can start a new q process (it keeps running
+after Quill exits), add one that is already running, or connect to one. You can
+also exit one, restart one that Quill started or read its log (`l`), and kill one
+on this machine. Processes can be put in groups, nested if you like
+(`UAT/rates`), and any value in the list can be copied. The list is kept between
+sessions.
 
 ### Built-in Documentation
 
-![Documentation](./images/documentation.png "Documentation")
+![The documentation for sum, open over a REPL tab: its syntax, parameter and examples](./images/documentation.png "Documentation")
 
 The q reference and Quill's own guides are built in, and need no network.
 `Alt+I` on a q keyword, built-in or system command, in a file or a REPL, shows
@@ -185,7 +210,7 @@ text alike.
 
 ### Tools
 
-![Tools](./images/tools.png "Tools")
+![The tools popup, listing the documentation and formatting commands under a search box](./images/tools.png "Tools")
 
 Built-in tools for working with q files, in the tools popup (`F4`) and on the
 command line:
@@ -201,6 +226,6 @@ command line:
   them on, nesting, closing brackets and the spacing after a `;` and inside
   brackets. It changes only whitespace, and checks every result before using it:
   if formatting would change what your code means, the file is left as it was.
-  Settings are kept in `formatq.toml` files, per project or your own, and are
-  changed from the **Format Settings** popup. From the command line it is
+  Settings are kept in `formatq.toml` files, per project or your own; the
+  **Format Settings** popup changes your own. From the command line it is
   `quill format`, with `--check` for CI.
